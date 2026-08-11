@@ -56,5 +56,4 @@ services:
 
 databases:
   - name: devsk-cms-db
-    type: postgres
     plan: free
