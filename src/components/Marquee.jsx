@@ -10,10 +10,10 @@ const ITEMS = [
 export default function Marquee() {
   const row = [...ITEMS, ...ITEMS];
   return (
-    <div className="relative border-y border-ink bg-ink text-paper overflow-hidden py-5">
+    <div className="relative py-5 overflow-hidden border-y border-ink bg-ink text-paper">
       <div className="flex whitespace-nowrap animate-[marquee_28s_linear_infinite] will-change-transform">
         {row.map((item, i) => (
-          <span key={i} className="flex items-center font-display text-2xl md:text-3xl font-medium mx-6">
+          <span key={i} className="flex items-center mx-6 text-2xl font-medium font-display md:text-3xl">
             {item}
             <span className="mx-6 w-1.5 h-1.5 rounded-full bg-paper/40" />
           </span>

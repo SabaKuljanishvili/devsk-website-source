@@ -1,0 +1,60 @@
+# Render Blueprint — DEVSK Strapi CMS + PostgreSQL.
+#
+# Deploy: Render dashboard → "New" → "Blueprint" → select this repo.
+# Secrets (marked `sync: false`) are left empty on purpose: set them once
+# in the Render dashboard (Service → Environment) and they will never be
+# overwritten by re-deploys. Nothing secret lives in this file.
+#
+# Required secrets to fill after the service is created:
+#   APP_KEYS, API_TOKEN_SALT, ADMIN_JWT_SECRET, TRANSFER_TOKEN_SALT,
+#   JWT_SECRET, ENCRYPTION_KEY            → random strings (e.g. from
+#                                            `openssl rand -base64 32`)
+#   ADMIN_EMAIL, ADMIN_PASSWORD           → the admin dashboard login
+#                                            (password: min 8 chars, upper+lower+number)
+#   CORS_ORIGIN                           → comma-separated origins, e.g.
+#   https://your-site.netlify.app,http://localhost:5173,http://localhost:1337
+
+services:
+  - type: web
+    name: devsk-cms
+    runtime: node
+    rootDir: strapi
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 1337
+      - key: APP_KEYS
+        sync: false
+      - key: API_TOKEN_SALT
+        sync: false
+      - key: ADMIN_JWT_SECRET
+        sync: false
+      - key: TRANSFER_TOKEN_SALT
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_CLIENT
+        value: postgres
+      - key: DATABASE_URL
+        fromDatabase:
+          name: devsk-cms-db
+          property: connectionString
+
+databases:
+  - name: devsk-cms-db
+    type: postgres
+    plan: free

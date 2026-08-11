@@ -45,7 +45,7 @@ export default function Services() {
               data-cursor-hover
               className="group grid grid-cols-1 md:grid-cols-[80px_1fr_1fr_60px] items-center gap-6 md:gap-10 border-b border-line py-9 hover:bg-ink hover:text-paper transition-colors duration-500 px-2 md:px-4 -mx-2 md:-mx-4"
             >
-              <span className="font-mono text-sm text-smoke group-hover:text-paper/60">{s.n}</span>
+              <span className="font-mono text-sm text-graphite group-hover:text-paper/70">{s.n}</span>
               <div className="flex items-center gap-4">
                 <s.icon className="w-6 h-6 shrink-0" strokeWidth={1.4} />
                 <h3 className="font-display text-2xl md:text-3xl tracking-tight">{s.title}</h3>

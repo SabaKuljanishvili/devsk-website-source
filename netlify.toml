@@ -1,0 +1,29 @@
+# Netlify config for the DEVSK frontend (Vite build → dist/).
+
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA routing — any unknown path (e.g. /services/business-automation)
+# falls back to index.html so the React Router pages work on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ─────────────────────────────────────────────────────────────────────
+# IMPORTANT — connect the live CMS:
+#
+# In the Netlify dashboard (Site configuration → Environment variables)
+# add a build-time variable BEFORE deploying:
+#
+#   VITE_STRAPI_URL = https://<your-render-cms>.onrender.com
+#
+# The site then reads projects from the deployed Strapi. Without it the
+# site serves the bundled fallback case studies and the admin dashboard
+# cannot update anything. The URL is public (browsers fetch it), so it is
+# not a secret — but keep any Strapi credentials out of this file.
+# ─────────────────────────────────────────────────────────────────────

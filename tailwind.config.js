@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
@@ -10,6 +10,7 @@ export default {
         smoke: "#8C8C86",
         line: "#DEDCD4",
         signal: "#FF3B1F",
+        live: "#2BD576",
       },
       fontFamily: {
         display: ["Unbounded", "sans-serif"],

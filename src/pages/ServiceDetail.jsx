@@ -120,6 +120,11 @@ export default function ServiceDetail() {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className="border-t border-line pt-6"
             >
+              {ex.tag && (
+                <span className="mb-3 inline-flex w-fit items-center border border-ink px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-graphite">
+                  [{ex.tag}]
+                </span>
+              )}
               <h3 className="font-display text-xl mb-2">{ex.title}</h3>
               <p className="text-graphite leading-relaxed">{ex.blurb}</p>
             </motion.div>

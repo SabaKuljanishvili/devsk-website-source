@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_project_teches",
+  "info": {
+    "displayName": "Tech",
+    "description": "A single technology badge (e.g. React) with a visual tier"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "tier": {
+      "type": "enumeration",
+      "enum": [
+        "frontend",
+        "backend"
+      ],
+      "default": "frontend"
+    }
+  }
+}

@@ -10,16 +10,17 @@ export const SERVICES = [
     description:
       "We map the repetitive, manual parts of your operation — data entry, approvals, follow-ups, reporting — and replace them with systems that run on their own. Less busywork for your team, fewer errors, faster turnaround for your customers.",
     included: [
-      "Workflow audit and automation roadmap",
-      "Custom internal tools and dashboards",
-      "Integrations between the software you already use",
-      "Automated notifications, approvals, and reporting",
-      "Documentation and team handover",
+      "Custom CRM & Dashboard Systems",
+      "RESTful API & Webhook Integrations",
+      "Database Architecture (SQL / Supabase)",
+      "Automated Business Workflows",
+      "C# / ASP.NET Core backends engineered for scale",
+      "Workflow audit, documentation & team handover",
     ],
     examples: [
-      { title: "Order-to-invoice pipeline", blurb: "Automated an e-commerce brand's order, stock, and invoicing flow — cut manual processing by 80%." },
-      { title: "Client onboarding system", blurb: "Built a self-serve onboarding flow that replaced a 12-step manual checklist." },
-      { title: "Reporting dashboard", blurb: "A live dashboard pulling from 3 separate tools into one weekly report, generated automatically." },
+      { title: "Order-to-invoice pipeline", blurb: "Automated an e-commerce brand's order, stock, and invoicing flow — cut manual processing by 80%.", tag: "C# / .NET Core" },
+      { title: "Client onboarding CRM", blurb: "Built a self-serve onboarding CRM that replaced a 12-step manual checklist.", tag: "React Dashboard" },
+      { title: "Reporting dashboard", blurb: "A live dashboard pulling from 3 separate tools into one weekly report, generated automatically.", tag: "SQL / Supabase" },
     ],
   },
   {
@@ -38,9 +39,9 @@ export const SERVICES = [
       "Performance, security, and launch support",
     ],
     examples: [
-      { title: "Online store rebuild", blurb: "Rebuilt a slow storefront on a modern stack — load times dropped from 4.2s to under 1s." },
-      { title: "Corporate platform", blurb: "A multi-page corporate site with a custom CMS the client's team runs without a developer." },
-      { title: "SaaS front-end", blurb: "Built the customer-facing web app for an early-stage SaaS product from Figma to production." },
+      { title: "Online store rebuild", blurb: "Rebuilt a slow storefront on a modern stack — load times dropped from 4.2s to under 1s.", tag: "React / Vite" },
+      { title: "Corporate platform", blurb: "A multi-page corporate site with a custom CMS the client's team runs without a developer.", tag: "Next.js / CMS" },
+      { title: "SaaS front-end", blurb: "Built the customer-facing web app for an early-stage SaaS product from Figma to production.", tag: "React / TypeScript" },
     ],
   },
   {
@@ -59,9 +60,9 @@ export const SERVICES = [
       "Priority bug fixes and uptime support",
     ],
     examples: [
-      { title: "Recovery after a migration", blurb: "Restored organic traffic within 6 weeks after a botched platform migration by a previous agency." },
-      { title: "Core Web Vitals fix", blurb: "Took a client from failing all three Core Web Vitals to passing all three within a sprint." },
-      { title: "Ongoing retainer", blurb: "Monthly technical maintenance and reporting for a content-heavy publishing site." },
+      { title: "Recovery after a migration", blurb: "Restored organic traffic within 6 weeks after a botched platform migration by a previous agency.", tag: "Technical SEO" },
+      { title: "Core Web Vitals fix", blurb: "Took a client from failing all three Core Web Vitals to passing all three within a sprint.", tag: "Performance" },
+      { title: "Ongoing retainer", blurb: "Monthly technical maintenance and reporting for a content-heavy publishing site.", tag: "Monitoring" },
     ],
   },
   {
@@ -80,9 +81,9 @@ export const SERVICES = [
       "Developer-ready handoff files",
     ],
     examples: [
-      { title: "Full brand + UI system", blurb: "Designed a complete visual identity and UI kit later re-used across web, app, and print." },
-      { title: "Checkout redesign", blurb: "Redesigned a cluttered checkout flow — cart abandonment dropped by a third." },
-      { title: "Design system", blurb: "Built a component library that let the client's own team ship new pages without a designer." },
+      { title: "Full brand + UI system", blurb: "Designed a complete visual identity and UI kit later re-used across web, app, and print.", tag: "Figma / Identity" },
+      { title: "Checkout redesign", blurb: "Redesigned a cluttered checkout flow — cart abandonment dropped by a third.", tag: "UI / UX" },
+      { title: "Design system", blurb: "Built a component library that let the client's own team ship new pages without a designer.", tag: "Design System" },
     ],
   },
 ];
