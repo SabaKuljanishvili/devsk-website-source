@@ -1,12 +1,13 @@
-import { mergeConfig, type UserConfig } from 'vite';
-
-export default (config: UserConfig) => {
+export default (config: any) => {
   // Important: always return the modified config
-  return mergeConfig(config, {
+  return {
+    ...config,
     resolve: {
+      ...(config?.resolve ?? {}),
       alias: {
+        ...(config?.resolve?.alias ?? {}),
         '@': '/src',
       },
     },
-  });
+  };
 };
