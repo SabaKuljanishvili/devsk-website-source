@@ -8,7 +8,8 @@
     "description": "Case studies shown in the Work section of the DEVSK site"
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": true,
+    "timestamps": true
   },
   "pluginOptions": {},
   "attributes": {
