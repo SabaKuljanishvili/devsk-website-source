@@ -19,19 +19,19 @@
     "@strapi/plugin-cloud": "^5.36.0",
     "@strapi/plugin-users-permissions": "^5.36.0",
     "@strapi/strapi": "^5.36.0",
-    "autoprefixer": "^10.5.4",
     "better-sqlite3": "12.8.0",
-    "postcss": "^8.5.26",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",
-    "styled-components": "^6.0.0",
-    "tailwindcss": "^4.3.3"
+    "styled-components": "^6.0.0"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "autoprefixer": "^10.5.4",
+    "postcss": "^8.5.26",
+    "tailwindcss": "^4.3.3",
     "typescript": "^5"
   },
   "engines": {
