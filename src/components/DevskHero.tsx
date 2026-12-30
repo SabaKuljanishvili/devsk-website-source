@@ -391,9 +391,10 @@ const HERO_CSS = `
 }
 @media (max-width:768px){
   .dk-hero{ min-height:84vh; min-height:min(84svh,700px); }
-  .dk-stage{ justify-content:flex-start; gap:14px;
-    padding:calc(76px + clamp(20px, 4vh, 36px)) 16px 40px; }
-  .dk-hero h1{ font-size:clamp(2.85rem, 12.2vw, 4.5rem); line-height:0.96; letter-spacing:-0.03em; }
+  .dk-stage{ justify-content:center; align-items:center; text-align:center;
+    gap:clamp(18px, 3.2svh, 28px); padding:16px 16px clamp(48px, 10svh, 88px); }
+  .dk-persp{ width:calc(100% + 32px); margin-inline:-16px; }
+  .dk-hero h1{ font-size:clamp(2.65rem, 12.6vw, 4.25rem); line-height:0.98; letter-spacing:-0.03em; }
   .dk-hero p{ font-size:14px; max-width:32ch; }
   .dk-actions{ gap:16px; font-size:11px; }
   .dk-hero .dk-start{ padding:13px 20px; }
