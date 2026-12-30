@@ -23,42 +23,55 @@ const LIFT_DURATION = 700;
 const TOTAL = LIFT_AT + LIFT_DURATION;
 const SAFETY_MAX = 3200;
 
-type Phase = "idle" | "playing" | "lifting" | "done";
+type Phase = "playing" | "lifting" | "done";
+
+// URL override for hosted builds: ?dkp=1 (or always/debug) forces the intro and
+// never writes the key; ?dkp=0 (or off/skip) skips it.
+function forceParam(): "play" | "skip" | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const p = new URLSearchParams(window.location.search).get("dkp");
+    if (p === "1" || p === "always" || p === "debug") return "play";
+    if (p === "0" || p === "off" || p === "skip") return "skip";
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
+// Decide the first phase synchronously, before the first paint. No effect gate,
+// so the curtain is in the very first render. Server render (if any) shows it.
+function resolveInitial(mode: Mode, storageKey: string): Phase {
+  if (typeof window === "undefined") return "playing";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "done";
+  const forced = forceParam();
+  if (forced === "skip") return "done";
+  if (forced === "play") return "playing";
+  if (mode !== "once") return "playing";
+  let seen = false;
+  try {
+    seen = window.sessionStorage.getItem(storageKey) === "1";
+  } catch {
+    seen = false;
+  }
+  return mode === "once" && seen ? "done" : "playing";
+}
 
 export default function DevskPreloader({ mode = "once", storageKey = SESSION_KEY }: Props) {
-  const [phase, setPhase] = useState<Phase>("idle");
+  const [phase, setPhase] = useState<Phase>(() => resolveInitial(mode, storageKey));
   const root = useRef<HTMLDivElement>(null);
   const played = useRef(false);
+  if (phase === "playing") played.current = true;
 
-  // Decide on the client only (never during SSR), so hydration stays clean.
+  // React owns the curtain now: drop the static boot curtain from index.html.
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    document.getElementById("dk-boot")?.remove();
+  }, []);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPhase("done");
-      return;
-    }
-
-    let seen = false;
-    try {
-      seen = window.sessionStorage.getItem(storageKey) === "1";
-    } catch {
-      seen = false;
-    }
-
-    if (mode === "once" && seen) {
-      setPhase("done");
-      return;
-    }
-
-    played.current = true;
-    setPhase("playing");
-  }, [mode, storageKey]);
-
-  // Mark the session seen only after the intro has played, so a
-  // StrictMode effect re-run cannot skip it on the first pass.
+  // Mark the session seen only after the intro has played. Debug mode and the
+  // URL override never write the key, so testing stays repeatable.
   useEffect(() => {
-    if (phase !== "done" || !played.current || mode === "debug") return;
+    if (phase !== "done" || !played.current || mode === "debug" || forceParam() === "play") return;
     try {
       window.sessionStorage.setItem(storageKey, "1");
     } catch {
@@ -66,30 +79,19 @@ export default function DevskPreloader({ mode = "once", storageKey = SESSION_KEY
     }
   }, [phase, storageKey, mode]);
 
-  // Start the cue after the overlay's first paint, then run the timeline.
+  // The overlay is already painted (it rendered on the first commit), so the
+  // timeline can start right away. Hard stop timers guard the end.
   useEffect(() => {
     if (phase !== "playing") return;
 
-    const timers: number[] = [];
-    let raf1 = 0;
-    let raf2 = 0;
-    let disposed = false;
-
-    raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() => {
-        if (disposed) return;
-        timers.push(window.setTimeout(() => setPhase("lifting"), LIFT_AT));
-        timers.push(window.setTimeout(() => setPhase("done"), TOTAL + 80));
-        // Hard safety net: the overlay can never stay on screen.
-        timers.push(window.setTimeout(() => setPhase("done"), SAFETY_MAX));
-      });
-    });
+    const lift = window.setTimeout(() => setPhase("lifting"), LIFT_AT);
+    const done = window.setTimeout(() => setPhase("done"), TOTAL + 80);
+    const safety = window.setTimeout(() => setPhase("done"), SAFETY_MAX);
 
     return () => {
-      disposed = true;
-      window.cancelAnimationFrame(raf1);
-      window.cancelAnimationFrame(raf2);
-      for (const id of timers) window.clearTimeout(id);
+      window.clearTimeout(lift);
+      window.clearTimeout(done);
+      window.clearTimeout(safety);
     };
   }, [phase]);
 
@@ -113,7 +115,7 @@ export default function DevskPreloader({ mode = "once", storageKey = SESSION_KEY
     };
   }, [phase]);
 
-  if (phase === "idle" || phase === "done") return null;
+  if (phase === "done") return null;
 
   return (
     <div
