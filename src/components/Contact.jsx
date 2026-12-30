@@ -13,7 +13,12 @@ const AGENDA = [
 export default function Contact() {
 
   return (
-    <section id="contact" className="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28">
+    <section
+      id="contact"
+      className="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28"
+      data-rail
+      data-rail-label="Contact"
+    >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

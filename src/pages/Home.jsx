@@ -1,8 +1,8 @@
-import Hero from "../components/Hero";
+import DevskHero from "../components/DevskHero";
 import Marquee from "../components/Marquee";
 import Services from "../components/Services";
 import Process from "../components/Process";
-import TechStack from "../components/TechStack";
+import Capabilities from "../components/Capabilities";
 import Stats from "../components/Stats";
 import Work from "../components/Work";
 import About from "../components/About";
@@ -13,11 +13,11 @@ import Contact from "../components/Contact";
 export default function Home() {
   return (
     <main>
-      <Hero />
+      <DevskHero />
       <Marquee />
       <Services />
       <Process />
-      <TechStack />
+      <Capabilities />
       <Stats />
       <Work />
       <About />

@@ -72,7 +72,7 @@ export default function Footer() {
           <Link
             to="/#top"
             data-cursor-hover
-            className="font-display font-extrabold text-4xl md:text-6xl tracking-tight"
+            className="font-brand font-extrabold text-4xl md:text-6xl tracking-tight"
           >
             DEVSK<span className="text-signal">.</span>
           </Link>

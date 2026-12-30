@@ -33,7 +33,7 @@ export default function Navbar() {
         }`}
       >
         <nav className="max-w-[1400px] mx-auto px-5 md:px-10 flex items-center justify-between">
-          <Link to="/#top" data-cursor-hover className="font-display font-extrabold text-xl tracking-tight">
+          <Link to="/#top" data-cursor-hover className="font-brand font-extrabold text-xl tracking-tight">
             DEVSK<span className="text-signal">.</span>
           </Link>
 

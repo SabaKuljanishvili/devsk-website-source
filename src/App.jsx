@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Cursor from "./components/Cursor";
+import DevskPreloader from "./components/DevskPreloader";
+import GlobalSectionRail from "./components/GlobalSectionRail";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -29,8 +31,10 @@ export default function App() {
     <BrowserRouter>
       <div className="bg-paper text-ink font-body">
         <div className="grain" />
+        <DevskPreloader />
         <Cursor />
         <Navbar />
+        <GlobalSectionRail />
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
