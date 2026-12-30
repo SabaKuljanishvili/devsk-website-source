@@ -243,10 +243,17 @@ export default function DevskHero({
       sync();
     };
 
-    const onScroll = () => {
+    // Passive + rAF throttled: one layout read per frame at most.
+    let sraf = 0;
+    const measure = () => {
+      sraf = 0;
       const b = el.getBoundingClientRect();
-      scrolled = Math.min(1, Math.max(0, -b.top / b.height));
+      scrolled = b.height ? Math.min(1, Math.max(0, -b.top / b.height)) : 0;
       el.style.setProperty("--scroll", String(scrolled));
+    };
+    const onScroll = () => {
+      if (sraf) return;
+      sraf = requestAnimationFrame(measure);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -261,6 +268,7 @@ export default function DevskHero({
 
     return () => {
       stop(); ro.disconnect(); io.disconnect();
+      cancelAnimationFrame(sraf);
       window.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
@@ -329,7 +337,7 @@ const HERO_CSS = `
   --mono:var(--font-mono, "Space Mono"), ui-monospace, monospace;
   position:relative; isolation:isolate; display:flex; flex-direction:column;
   min-height:100vh; min-height:100svh; color:var(--ink);
-  overflow-x:clip;
+  overflow-x:clip; contain:layout paint;
   /* every layer ends in plain ivory at the bottom edge */
   background:radial-gradient(70% 28% at 85% 62%, rgba(217,56,41,.14), transparent 70%),
              linear-gradient(180deg, var(--ivory), var(--sand) 45%, var(--ivory) 80%);

@@ -13,14 +13,22 @@ function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       const id = hash.replace("#", "");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // wait a tick for the target route/section to be in the DOM
       const t = setTimeout(() => {
         const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        else window.scrollTo(0, 0);
-      }, 80);
+        if (el) {
+          const header = document.querySelector("header");
+          const offset = (header ? header.offsetHeight : 64) + 12;
+          const top = el.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }, 100);
       return () => clearTimeout(t);
     }
+    // New page without a hash: jump to top instantly (no smooth queue to fight).
     window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;

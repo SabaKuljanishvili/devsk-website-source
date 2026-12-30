@@ -24,11 +24,13 @@ export default function CaseStudyModal({ study, onClose }: CaseStudyModalProps) 
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
+    document.body.classList.add("menu-open");
     document.body.style.overflow = "hidden";
     dialogRef.current?.focus();
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      document.body.classList.remove("menu-open");
     };
   }, [study, onClose]);
 
