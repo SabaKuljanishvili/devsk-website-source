@@ -16,7 +16,7 @@ npm run preview   # preview the production build
 ```
 src/
   components/   Navbar, Hero, Marquee, Services, Process, Stats,
-                Work, About, Testimonials, Contact, Footer,
+                Work, Contact, Footer,
                 Cursor, Magnetic (shared magnetic-hover wrapper)
   index.css     Tailwind + grain texture + custom cursor + scrollbar
   App.jsx       assembles all sections
