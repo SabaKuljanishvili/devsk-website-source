@@ -19,7 +19,7 @@ export default function Magnetic({ children, className = "", as = "div", strengt
     el.style.transform = "translate(0px, 0px)";
   };
 
-  const Comp = typeof as === "string" ? motion[as] : motion(as);
+  const Comp = typeof as === "string" ? motion[as] : motion.create(as);
 
   return (
     <Comp
