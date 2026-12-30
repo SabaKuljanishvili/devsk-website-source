@@ -102,13 +102,13 @@ const STACK_CSS = `
   --body:var(--font-body, "Manrope"), system-ui, sans-serif;
   --mono:var(--font-mono, "Space Mono"), ui-monospace, monospace;
   background:#F6F5F2; color:var(--ink); overflow-x:clip;
-  max-width:1400px; margin:0 auto; padding:24px 24px 88px; }
+  max-width:1400px; margin:0 auto; padding:88px 24px; }
 /* matches the Stats row: max-w 1400px, px-6 (24px), md:px-10 (40px) */
 @media (min-width:768px){ .sx{ padding-left:40px; padding-right:40px; } }
 .sx *{ box-sizing:border-box; margin:0; padding:0; }
 .sx-wrap{ width:100%; }
 .sx h2{ font:500 clamp(1.75rem,3vw,2.5rem)/1.1 var(--display);
-  letter-spacing:-.02em; margin:28px 0 24px; }
+  letter-spacing:-.02em; margin:0 0 24px; }
 
 .sx-bento{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; }
 .sx .sx-card{ position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:14px;
@@ -161,8 +161,8 @@ const STACK_CSS = `
   .sx .sx-card{ grid-column:auto; padding:20px; gap:12px; }
 }
 @media (max-width:768px){
-  .sx{ padding:8px 24px 48px; }
-  .sx h2{ font-size:1.625rem; margin:18px 0 14px; }
+  .sx{ padding:48px 24px; }
+  .sx h2{ font-size:1.625rem; margin:0 0 14px; }
   .sx-bento{ gap:8px; }
   .sx .sx-card{ padding:14px; gap:8px; }
   .sx h3{ align-self:stretch; gap:8px; font-size:1.15rem; }

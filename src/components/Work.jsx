@@ -5,16 +5,14 @@ import CaseStudyModal from "./CaseStudyModal";
 import { CASE_STUDIES } from "../lib/caseStudies";
 import { fetchCaseStudies } from "../lib/api";
 
-function ProjectCard({ study, onOpen, featured = false }) {
+function ProjectCard({ study, onOpen }) {
   return (
     <motion.button
       type="button"
       onClick={onOpen}
       data-cursor-hover
       aria-label={`Open case study — ${study.client}`}
-      className={`group relative block w-full cursor-pointer overflow-hidden bg-line text-left ${
-        featured ? "col-span-2 aspect-[16/9] md:aspect-[21/9]" : "aspect-[4/3]"
-      }`}
+      className="group relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-line text-left"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -24,22 +22,26 @@ function ProjectCard({ study, onOpen, featured = false }) {
         src={study.image}
         alt={study.client}
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover"
-        initial={{ scale: 1.18 }}
+        className="absolute inset-0 h-full w-full object-cover"
+        initial={{ scale: 1.12 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
       />
-      <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/45 transition-colors duration-500" />
-      <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6 flex items-end justify-between translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-        <div className="text-paper opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <p className="font-mono text-[10px] uppercase tracking-widest mb-1">
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent transition-colors duration-500 group-hover:from-ink/95" />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-5">
+        <div className="min-w-0 text-paper">
+          <p className="mb-1 truncate font-mono text-[10px] uppercase tracking-widest text-paper/70">
             {study.category}
           </p>
-          <h3 className="font-display text-lg md:text-xl">{study.client}</h3>
+          <h3 className="truncate font-display text-lg md:text-xl">{study.client}</h3>
         </div>
-        <span className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-paper flex items-center justify-center opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-500 shrink-0">
-          <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5" strokeWidth={1.6} />
+        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-paper">
+          Case study
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            strokeWidth={1.6}
+          />
         </span>
       </div>
     </motion.button>
@@ -55,7 +57,7 @@ export default function Work() {
     let cancelled = false;
     fetchCaseStudies().then((list) => {
       if (!cancelled && list.length > 0) {
-        // Featured first (big card), then manual sortOrder, then stable.
+        // Featured first, then manual sortOrder, then stable.
         const sorted = [...list].sort((a, b) => {
           if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1;
           return (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
@@ -71,7 +73,7 @@ export default function Work() {
   return (
     <section
       id="work"
-      className="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-32"
+      className="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28"
       data-rail
       data-rail-label="Work"
     >
@@ -80,7 +82,7 @@ export default function Work() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.7 }}
-        className="mb-10 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6"
+        className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"
       >
         <div>
           <div className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.25em] text-graphite mb-4">
@@ -96,14 +98,9 @@ export default function Work() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-2 gap-3 md:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {studies.map((study) => (
-          <ProjectCard
-            key={study.id}
-            study={study}
-            onOpen={() => setActive(study)}
-            featured={Boolean(study.featured)}
-          />
+          <ProjectCard key={study.id} study={study} onOpen={() => setActive(study)} />
         ))}
       </div>
 
