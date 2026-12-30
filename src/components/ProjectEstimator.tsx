@@ -135,10 +135,12 @@ function BookingModal({ open, onClose }: { open: boolean; onClose: () => void })
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
+    document.body.classList.add("menu-open");
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      document.body.classList.remove("menu-open");
     };
   }, [open, onClose]);
 

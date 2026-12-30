@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+:root, html, body {
+  /* Lock the site to its light palette, even when the OS is in dark mode. */
+  color-scheme: light only;
+}
+
 :root {
   /* DEVSK palette */
   --ivory: #F6F5F2;
@@ -25,9 +30,15 @@
 * { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
+  /* No global smooth scrolling: it fights touch momentum on iOS Safari.
+     Explicit nav/anchor jumps use JS with behavior:"smooth" instead. */
   overflow-x: clip;
   width: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Stop the browser from re-anchoring the page when content changes size. */
+  overflow-anchor: none;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -36,7 +47,18 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   overflow-x: clip;
+  overflow-anchor: none;
   cursor: none;
+}
+
+/* When the mobile menu is open, lock page scroll behind it. */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Sticky-header offset for in-page jumps (CSS fallback for scrollIntoView). */
+[id] {
+  scroll-margin-top: 92px;
 }
 
 /* Georgian script falls back to Noto Sans Georgian */
