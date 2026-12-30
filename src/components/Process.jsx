@@ -25,8 +25,14 @@ const STEPS = [
 
 export default function Process() {
   return (
-    <section id="process" className="bg-ink text-paper py-20 md:py-28 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-10">
+    <section
+      id="process"
+      className="relative bg-ink text-paper py-20 md:py-28 overflow-hidden"
+      data-rail
+      data-rail-label="Process"
+      data-rail-theme="dark"
+    >
+      <div className="relative z-10 max-w-[1400px] mx-auto px-5 md:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

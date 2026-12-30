@@ -69,7 +69,12 @@ export default function Work() {
   }, []);
 
   return (
-    <section id="work" className="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-32">
+    <section
+      id="work"
+      className="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-32"
+      data-rail
+      data-rail-label="Work"
+    >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

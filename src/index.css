@@ -2,22 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* DEVSK palette */
+  --ivory: #F6F5F2;
+  --sand: #EAE5DC;
+  --ink: #111111;
+  --slate: #5A5D62;
+  --red: #D93829;
+
+  /* Fonts loaded in index.html (Bodoni Moda, Manrope, Space Mono, Syne, Noto Sans Georgian) */
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-brand: "Syne", var(--font-body);
+  --font-georgian: "Noto Sans Georgian", var(--font-body);
+
+  --display: var(--font-display);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+}
+
 * { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
 body {
   margin: 0;
-  background: #F7F6F2;
-  color: #0A0A0A;
-  font-family: 'Manrope', sans-serif;
-  overflow-x: hidden;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
   cursor: none;
 }
+
+/* Georgian script falls back to Noto Sans Georgian */
+:lang(ka) { font-family: var(--font-georgian); }
 
 @media (max-width: 900px) {
   body { cursor: auto; }
@@ -25,8 +48,8 @@ body {
 }
 
 ::selection {
-  background: #0A0A0A;
-  color: #F7F6F2;
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 /* live status pulse (availability badge) */
@@ -83,11 +106,11 @@ body {
 }
 
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #F7F6F2; }
-::-webkit-scrollbar-thumb { background: #0A0A0A; border-radius: 0; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 0; }
 
 .text-outline {
-  -webkit-text-stroke: 1.5px #0A0A0A;
+  -webkit-text-stroke: 1.5px var(--ink);
   color: transparent;
 }
 
